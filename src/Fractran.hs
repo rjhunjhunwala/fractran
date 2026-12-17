@@ -143,7 +143,8 @@ cycles' cyclen fracs init = tail $ eval ifs obuf $ validateIM init where
     looping = isJust prev
     match = (find (compat n . snd) fs) :: Maybe (Int, (IntMap, IntMap))
     next
-      | looping && leapSteps <= 0 = nextLoop
+      | looping && leapSteps < 0 = tail nextLoop -- zero-length leap: n already emitted
+      | looping && leapSteps == 0 = nextLoop
       | looping = Leap leapSteps : nextLoop
       | otherwise = maybe [] nextFrac match
     (leapSteps, leapState) = leap dmaxes (fromJust prev) state
