@@ -5,3 +5,4 @@ import Fractran.Elim
 import Fractran.Cycle
 import Fractran.JsBridge
 import Fractran.ParseTests
+import Fractran.Nested
